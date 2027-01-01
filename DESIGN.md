@@ -93,3 +93,15 @@ The footer credit «طراحی و توسعه: تیم شهباز — shahbazteam.
 
 - Design tokens live as CSS custom properties in `app/globals.css` (`@theme`) and are shared by Tailwind utilities and the SCSS modules (`*.module.scss` for the shell and the landing).
 - 3D is procedural only (RoundedBox, extruded 8-point girih stars, cylinders). Lighting comes from drei `Environment` built from `Lightformer`s, so no HDRI or model downloads are needed. DPR is capped at 1.75, the canvas pauses off-screen, and the dashboard accent is loaded with `next/dynamic({ ssr: false })` behind a 2D fallback.
+
+## v1.1 polish pass
+
+- **Type scale as tokens.** `text-caption` (12), `text-meta` (13), `text-sm` (14), `text-base` (16), `text-title` (20) and `text-page` (26) live in `@theme`, so no component uses arbitrary pixel sizes. 11px text was raised to 12px.
+- **Contrast (WCAG AA).** Muted ink (`slate-500`) moved from `#6a7597` to `#5a6587`: 5.2:1 on porcelain instead of 4.1:1. Light-mode text never uses `slate-400`. In dark mode, antd's tertiary and placeholder text moved off `#6a7597` (3.6:1), and the primary is a lighter lapis `#7d8fd0` with night-ink text on solid fills (5.7:1), because white on the old `#6b7fc4` was 3.9:1. The active pagination page now has readable text in both themes.
+- **Radius hierarchy.** Added `--radius-control` (10px) between wells (12px) and pills. `--shadow-float` is the only shadow and is used only by floating layers (tooltips, popovers, dialogs).
+- **Phones (390px).** Recent orders become a stacked list, and the orders table turns into one stacked column that can still be sorted by date, with simple pagination. Nothing scrolls sideways.
+- **Top products.** The name gets the whole line, with sales and revenue on a second line, so long names no longer collide with the amount.
+- **Sales chart.** A dashed saffron line marks the daily average. Its value is in the panel header, not drawn over the curve.
+- **Customers at 1280–1600px.** The table drops the city and last-order columns, which the detail panel already shows, so it fits beside the panel without scrolling sideways.
+- **Focus.** There is a base `:focus-visible` outline (lapis, or saffron in dark mode) for anything without its own ring, such as antd sorters and links inside rich text. antd's focus line width is 2px.
+- **Hero.** The em dash stays with «فروشگاه» and never starts a line.
