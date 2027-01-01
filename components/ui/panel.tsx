@@ -18,10 +18,10 @@ export function PanelHeader({ title, description, action, className, id }: Panel
   return (
     <header className={cn("flex flex-wrap items-start justify-between gap-3 px-5 pt-5", className)}>
       <div className="min-w-0">
-        <h2 id={id} className="text-base font-bold text-slate-900 dark:text-slate-50">
+        <h2 id={id} className="text-base font-bold leading-7 text-slate-900 dark:text-slate-50">
           {title}
         </h2>
-        {description ? <p className="mt-0.5 text-[13px] leading-6 text-slate-500 dark:text-slate-400">{description}</p> : null}
+        {description ? <p className="mt-0.5 text-meta text-slate-500 dark:text-slate-400">{description}</p> : null}
       </div>
       {action}
     </header>

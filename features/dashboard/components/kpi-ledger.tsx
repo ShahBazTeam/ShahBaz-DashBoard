@@ -33,8 +33,8 @@ export function KpiLedger({ items, loading }: { items?: Kpi[]; loading: boolean 
             <Skeleton active title={{ width: "60%" }} paragraph={{ rows: 1, width: "40%" }} />
           ) : (
             <>
-              <p className="text-[13px] text-slate-500 dark:text-slate-400">{kpi.label}</p>
-              <AnimatedCounter value={kpi.value} format={formatter(kpi)} className="tabular block text-xl font-extrabold tracking-tight sm:text-[26px] sm:leading-10" />
+              <p className="text-meta text-slate-500 dark:text-slate-400">{kpi.label}</p>
+              <AnimatedCounter value={kpi.value} format={formatter(kpi)} className="tabular block text-xl font-extrabold tracking-tight sm:text-page" />
               <p className="flex flex-wrap items-center gap-x-1.5 text-xs">
                 <span className={cn("inline-flex items-center gap-1 font-bold", kpi.delta >= 0 ? "text-firouzeh-700 dark:text-firouzeh-300" : "text-anar-600 dark:text-anar-300")}>
                   {kpi.delta >= 0 ? <TrendingUp className="size-3.5" aria-hidden /> : <TrendingDown className="size-3.5" aria-hidden />}
