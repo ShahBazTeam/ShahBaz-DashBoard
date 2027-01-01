@@ -1,0 +1,25 @@
+// SCSS helpers over the CSS custom properties defined in app/globals.css.
+// Colors stay in CSS variables so Tailwind utilities and SCSS modules share one source.
+
+$bp-sm: 640px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin focus-ring($color: var(--lajvard)) {
+  outline: 2px solid $color;
+  outline-offset: 2px;
+}

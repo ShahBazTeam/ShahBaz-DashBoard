@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens — see DESIGN.md. Shared by Tailwind utilities and SCSS modules. */
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Lalezar", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+
+  /* لاجورد Lajvard — primary */
+  --color-brand-50: #f1f3fa;
+  --color-brand-100: #e4e8f6;
+  --color-brand-200: #c9d1ee;
+  --color-brand-300: #9eabdb;
+  --color-brand-400: #6b7fc4;
+  --color-brand-500: #3a51a6;
+  --color-brand-600: #233a8c;
+  --color-brand-700: #1e3277;
+  --color-brand-800: #192860;
+  --color-brand-900: #14204c;
+  --color-brand-950: #101a3c;
+
+  /* فیروزه Firouzeh — positive · زعفران Zaferan — highlight · انار Anar — danger */
+  --color-firouzeh-50: #ecf7f6;
+  --color-firouzeh-100: #d9efed;
+  --color-firouzeh-200: #b3dfdb;
+  --color-firouzeh-300: #84ccc5;
+  --color-firouzeh-400: #4cb4aa;
+  --color-firouzeh-500: #139c8f;
+  --color-firouzeh-600: #12877f;
+  --color-firouzeh-700: #106f6d;
+  --color-firouzeh-800: #0f595c;
+  --color-firouzeh-900: #0d454d;
+  --color-firouzeh-950: #0c333f;
+  --color-saffron-50: #fdf8ef;
+  --color-saffron-100: #fbf0e0;
+  --color-saffron-200: #f8e1c0;
+  --color-saffron-300: #f4cf99;
+  --color-saffron-400: #eeb86a;
+  --color-saffron-500: #e9a23b;
+  --color-saffron-600: #c88c38;
+  --color-saffron-700: #a27334;
+  --color-saffron-800: #7e5c30;
+  --color-saffron-900: #5f472d;
+  --color-saffron-950: #42342a;
+  --color-anar-50: #f9edef;
+  --color-anar-100: #f3dce0;
+  --color-anar-200: #e7b9c1;
+  --color-anar-300: #d88d9a;
+  --color-anar-400: #c6586b;
+  --color-anar-500: #b4233c;
+  --color-anar-600: #9a2038;
+  --color-anar-700: #7e1d34;
+  --color-anar-800: #621a30;
+  --color-anar-900: #4b172d;
+  --color-anar-950: #34152a;
+
+  /* Lapis-tinted neutrals (override Tailwind slate) */
+  --color-slate-50: #f2f4f7;
+  --color-slate-100: #eaedf3;
+  --color-slate-200: #dfe3ec;
+  --color-slate-300: #c5cbdc;
+  --color-slate-400: #98a1bd;
+  --color-slate-500: #6a7597;
+  --color-slate-600: #4a5780;
+  --color-slate-700: #33406a;
+  --color-slate-800: #1f2b52;
+  --color-slate-900: #141e3d;
+  --color-slate-950: #0e1630;
+
+  --color-porcelain: #f2f4f7;
+  --color-night: #0e1630;
+  --color-ink: #18223f;
+
+  --radius-panel: 20px;
+  --radius-well: 12px;
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+}
+
+:root {
+  --lajvard: #233a8c;
+  --firouzeh: #139c8f;
+  --zaferan: #e9a23b;
+  --anar: #b4233c;
+  --chini: #f2f4f7;
+  --shab: #0e1630;
+  --ink: #18223f;
+  --ink-muted: #5b6685;
+  --surface: #ffffff;
+  --line: #dfe3ec;
+  --sidebar-w: 272px;
+  --sidebar-w-collapsed: 84px;
+  --topbar-h: 64px;
+}
+
+.dark {
+  --surface: #141e3d;
+  --line: #1f2b52;
+  --ink: #e6e9f2;
+  --ink-muted: #98a1bd;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-slate-50 font-sans text-[var(--ink)] antialiased dark:bg-slate-950;
+    line-height: 1.9;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.5;
+  }
+
+  ::selection {
+    @apply bg-saffron-200 text-ink;
+  }
+
+  /* Latin-only fields (email, phone, SKU) stay left-to-right inside RTL layout */
+  input[dir="ltr"] {
+    text-align: left;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-saffron-400 dark:focus-visible:ring-offset-slate-900;
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(106 117 151 / 0.45) transparent;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Data tables: keep amounts and dates on one line; horizontal scroll handles narrow screens */
+.ant-table-thead > tr > th,
+.ant-table-tbody > tr > td {
+  white-space: nowrap;
+}
+
+.recharts-wrapper,
+.recharts-tooltip-wrapper {
+  font-family: var(--font-sans);
+}
