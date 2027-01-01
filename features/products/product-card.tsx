@@ -34,7 +34,7 @@ export const ProductCard = memo(function ProductCard({ product, onEdit }: Props)
       <div className="flex flex-1 flex-col px-1 pt-3">
         <p className="text-xs text-slate-500 dark:text-slate-400">
           {CATEGORY_LABELS[product.category]}
-          {product.status === "draft" ? <span className="ms-2 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">پیش‌نویس</span> : null}
+          {product.status === "draft" ? <span className="ms-2 rounded-full bg-slate-100 px-2 py-0.5 text-caption font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">پیش‌نویس</span> : null}
         </p>
         <h3 className="mt-1 line-clamp-2 min-h-12 text-sm font-bold leading-6">{product.name}</h3>
         <div className="mt-1 flex items-center justify-between">

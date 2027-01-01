@@ -44,7 +44,7 @@ export function ProductFormModal({ open, product, suggestedSku, submitting, onCa
       width={640}
       destroyOnHidden
     >
-      <p className="-mt-1 mb-5 text-[13px] text-slate-500 dark:text-slate-400">{product ? product.name : "فیلدهای ستاره‌دار الزامی‌اند."}</p>
+      <p className="-mt-1 mb-5 text-meta text-slate-500 dark:text-slate-400">{product ? product.name : "فیلدهای ستاره‌دار الزامی‌اند."}</p>
       <Form<ProductFormInput> form={form} initialValues={toInitial(product, suggestedSku)} layout="vertical" requiredMark onFinish={handleFinish} validateTrigger={["onBlur", "onSubmit"]} className="grid gap-x-4 sm:grid-cols-2">
         <Form.Item name="name" label="نام محصول" required rules={[zodRule(fields.name)]} className="sm:col-span-2">
           <Input autoFocus placeholder="مثلاً ماگ سرامیکی دست‌ساز" />

@@ -68,7 +68,7 @@ function Notifications() {
                   <span className={cn("mt-2 size-2 shrink-0 rounded-full", n.unread ? "bg-brand-500" : "bg-slate-300 dark:bg-slate-600")} aria-hidden />
                   <div>
                     <p className="text-sm leading-6 text-slate-700 dark:text-slate-200">{n.title}</p>
-                    <p className="text-xs text-slate-400">{n.time}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{n.time}</p>
                   </div>
                 </li>
               ))}
@@ -107,14 +107,14 @@ export function Topbar({ onOpenMenu, menuOpen }: { onOpenMenu: () => void; menuO
         <label htmlFor="global-search" className="sr-only">
           جستجوی سفارش
         </label>
-        <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
+        <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" aria-hidden />
         <input
           id="global-search"
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="جستجوی سفارش، مشتری یا شهر…"
-          className="focus-ring h-10 w-full rounded-[var(--radius-well)] border border-slate-200 bg-slate-50 dark:border-slate-700 ps-9 pe-3 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:ring-offset-0 dark:bg-slate-950/40 dark:text-slate-100"
+          className="focus-ring h-10 w-full rounded-[var(--radius-well)] border border-slate-200 bg-slate-50 dark:border-slate-700 ps-9 pe-3 text-sm text-slate-900 placeholder:text-[#737e9e] dark:placeholder:text-[#7f88a8] focus-visible:ring-offset-0 dark:bg-slate-950/40 dark:text-slate-100"
         />
       </form>
 

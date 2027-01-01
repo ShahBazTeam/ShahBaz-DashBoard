@@ -61,7 +61,7 @@
   --color-slate-200: #dfe3ec;
   --color-slate-300: #c5cbdc;
   --color-slate-400: #98a1bd;
-  --color-slate-500: #6a7597;
+  --color-slate-500: #5a6587;
   --color-slate-600: #4a5780;
   --color-slate-700: #33406a;
   --color-slate-800: #1f2b52;
@@ -72,8 +72,23 @@
   --color-night: #0e1630;
   --color-ink: #18223f;
 
+  /* Type scale (DESIGN.md): 12 / 13 / 14 / 16 / 20 / 26 / 34 */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.6;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.75;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.6;
+  --text-page: 1.625rem;
+  --text-page--line-height: 1.45;
+
+  /* Radius hierarchy: panel 20 > well 12 > control 10 > pill */
   --radius-panel: 20px;
   --radius-well: 12px;
+  --radius-control: 10px;
+
+  /* Only floating layers cast shadows (principle 3) */
+  --shadow-float: 0 18px 48px -16px rgb(14 22 48 / 0.32), 0 2px 6px -2px rgb(14 22 48 / 0.12);
 
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
 
@@ -95,7 +110,7 @@
   --chini: #f2f4f7;
   --shab: #0e1630;
   --ink: #18223f;
-  --ink-muted: #5b6685;
+  --ink-muted: #5a6587;
   --surface: #ffffff;
   --line: #dfe3ec;
   --sidebar-w: 272px;
@@ -145,6 +160,17 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+
+  /* Keyboard focus fallback for anything without its own ring (antd sorters, links in rich text) */
+  :where(a, button, [role="button"], [tabindex]:not([tabindex="-1"]), summary):focus-visible {
+    outline: 2px solid var(--lajvard);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  .dark :where(a, button, [role="button"], [tabindex]:not([tabindex="-1"]), summary):focus-visible {
+    outline-color: var(--zaferan);
   }
 }
 

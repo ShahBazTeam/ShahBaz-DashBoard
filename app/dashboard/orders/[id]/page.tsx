@@ -42,7 +42,7 @@ export default async function OrderPage({ params }: Params) {
         <ArrowRight className="size-4" aria-hidden />
         بازگشت به سفارش‌ها
       </Link>
-      <h1 className="text-[26px] font-extrabold leading-snug">
+      <h1 className="text-page font-extrabold tracking-tight">
         سفارش <span dir="ltr">{order.id}</span>
       </h1>
       <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">ثبت‌شده در {formatDateTime(order.date)}</p>

@@ -12,7 +12,7 @@ export function Logo({ compact = false, className, tone = "default" }: { compact
       {compact ? null : (
         <span className="leading-tight">
           <span className={cn("block font-display text-xl leading-none", tone === "onDark" ? "text-white" : "text-brand-700 dark:text-white")}>شهباز تیم</span>
-          <span className={cn("mt-1 block text-[11px]", tone === "onDark" ? "text-slate-300" : "text-slate-500 dark:text-slate-400")}>پنل فروشگاه نمونه</span>
+          <span className={cn("mt-1 block text-caption", tone === "onDark" ? "text-slate-300" : "text-slate-500 dark:text-slate-400")}>پنل فروشگاه نمونه</span>
         </span>
       )}
     </span>

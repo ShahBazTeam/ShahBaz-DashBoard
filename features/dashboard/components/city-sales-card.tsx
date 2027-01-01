@@ -9,7 +9,7 @@ import { useWebGL } from "@/hooks/use-webgl";
 import { cn, formatCompactToman, formatNumber } from "@/lib/utils";
 import type { CitySales } from "@/types";
 
-const SceneFallback = () => <div className="grid h-full place-items-center text-xs text-slate-400">در حال آماده‌سازی نمای سه‌بعدی…</div>;
+const SceneFallback = () => <div className="grid h-full place-items-center text-xs text-slate-500 dark:text-slate-400">در حال آماده‌سازی نمای سه‌بعدی…</div>;
 
 // Three.js (~600 kB) is only downloaded when this card mounts on the client.
 const CityBarsScene = dynamic(() => import("./city-bars-scene"), { ssr: false, loading: SceneFallback });
