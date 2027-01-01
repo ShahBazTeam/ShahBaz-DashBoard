@@ -47,8 +47,8 @@ export function Hero({ todayOrders, openOrders, todayLabel }: HeroProps) {
         <motion.div className={styles.copy} style={{ y: copyY, opacity: copyOpacity }}>
           <h1 id="hero-title" className={styles.headline}>
             <span>داشبورد هوشمند</span>
-            <span>فروشگاه</span>
-            <span>— شهباز تیم</span>
+            <span>فروشگاه&nbsp;—</span>
+            <span>شهباز تیم</span>
           </h1>
           <p className={styles.lede}>
             سفارش‌ها، موجودی انبار و مشتریان یک فروشگاه اینترنتی ایرانی، در یک پنل فارسی و راست‌به‌چپ که روی موبایل هم کار می‌کند.

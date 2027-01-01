@@ -105,7 +105,7 @@ function ThemeSettings() {
               )}
             >
               <input type="radio" name="theme" value={value} checked={current === value} onChange={() => setPreference(value)} className="sr-only" />
-              <Icon className={cn("size-5", current === value ? "text-brand-700 dark:text-saffron-400" : "text-slate-400")} aria-hidden />
+              <Icon className={cn("size-5", current === value ? "text-brand-700 dark:text-saffron-400" : "text-slate-500 dark:text-slate-400")} aria-hidden />
               <span className="text-sm font-bold">{label}</span>
               <span className="text-xs leading-5 text-slate-500 dark:text-slate-400">{description}</span>
             </label>

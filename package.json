@@ -1,12 +1,14 @@
 {
   "name": "shahbaz-dashboard",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Persian RTL e-commerce admin dashboard demo — ShahBaz Team",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:pages": "node scripts/build-pages.mjs",
     "start": "next start",
+    "preview:pages": "node scripts/preview-pages.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },

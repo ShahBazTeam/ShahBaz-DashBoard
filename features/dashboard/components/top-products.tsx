@@ -24,23 +24,25 @@ export function TopProducts({ items, loading }: { items?: Product[]; loading: bo
           <Skeleton active avatar paragraph={{ rows: 4 }} />
         </div>
       ) : (
-        <ol aria-labelledby="top-products-title" className="flex-1 space-y-1 p-3">
+        <ol aria-labelledby="top-products-title" className="flex-1 divide-y divide-slate-100 px-5 pb-3 pt-2 dark:divide-slate-800">
           {items.map((p, i) => {
             const revenue = p.sold * p.price;
             return (
-              <li key={p.id} className="flex items-center gap-3 rounded-[var(--radius-well)] p-2">
-                <span className="tabular w-4 text-center text-xs font-bold text-slate-400">{formatNumber(i + 1)}</span>
-                <CategoryIcon category={p.category} className="size-10 shrink-0 rounded-[10px]" />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <p className="truncate text-sm font-semibold">{p.name}</p>
-                    <p className="tabular shrink-0 text-xs font-bold">{formatCompactToman(revenue)}</p>
-                  </div>
-                  <div className="mt-1 flex items-center gap-2">
-                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                      <div className={i === 0 ? "h-full rounded-full bg-saffron-500" : "h-full rounded-full bg-brand-600 dark:bg-brand-400"} style={{ width: `${(revenue / max) * 100}%` }} />
-                    </div>
-                    <span className="tabular shrink-0 text-[11px] text-slate-500 dark:text-slate-400">{formatNumber(p.sold)} فروش</span>
+              <li key={p.id} className="grid grid-cols-[1.25rem_2.5rem_minmax(0,1fr)] items-center gap-x-3 py-3">
+                <span className="tabular text-center text-meta font-bold text-slate-500 dark:text-slate-400" aria-label={`رتبه ${formatNumber(i + 1)}`}>
+                  {formatNumber(i + 1)}
+                </span>
+                <CategoryIcon category={p.category} className="size-10 rounded-[var(--radius-control)]" />
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold leading-6" title={p.name}>
+                    {p.name}
+                  </p>
+                  <p className="flex items-baseline justify-between gap-3 text-caption text-slate-500 dark:text-slate-400">
+                    <span className="tabular">{formatNumber(p.sold)} فروش</span>
+                    <span className="tabular font-bold text-slate-900 dark:text-slate-100">{formatCompactToman(revenue)}</span>
+                  </p>
+                  <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800" aria-hidden>
+                    <div className={i === 0 ? "h-full rounded-full bg-saffron-500" : "h-full rounded-full bg-brand-600 dark:bg-brand-400"} style={{ width: `${(revenue / max) * 100}%` }} />
                   </div>
                 </div>
               </li>

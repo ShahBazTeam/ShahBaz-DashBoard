@@ -21,6 +21,8 @@ const TIERS: CustomerTier[] = ["gold", "silver", "bronze", "new"];
 export function CustomersView() {
   const dispatch = useAppDispatch();
   const isDesktop = useMediaQuery("(min-width: 1280px)", true);
+  // Between 1280px and 1600px the detail panel shares the row, so the table drops the columns the panel already shows.
+  const roomy = useMediaQuery("(max-width: 1279px), (min-width: 1600px)", true);
   const { query, tier, page, selectedId, drawerOpen } = useAppSelector((s) => s.customers);
   const { data: customers = [], isLoading } = useGetCustomersQuery();
 
@@ -49,7 +51,7 @@ export function CustomersView() {
           </div>
         ),
       },
-      { key: "city", title: "شهر", dataIndex: "city", responsive: ["md"] },
+      ...(roomy ? [{ key: "city", title: "شهر", dataIndex: "city", responsive: ["md" as const] }] : []),
       {
         key: "ordersCount",
         title: "سفارش",
@@ -69,13 +71,13 @@ export function CustomersView() {
         key: "lastOrderAt",
         title: "آخرین خرید",
         dataIndex: "lastOrderAt",
-        responsive: ["lg"],
-        sorter: (a, b) => a.lastOrderAt.localeCompare(b.lastOrderAt),
+        responsive: roomy ? ["lg" as const] : ["xxl" as const],
+        sorter: (a: Customer, b: Customer) => a.lastOrderAt.localeCompare(b.lastOrderAt),
         render: (d: string) => <span className="tabular text-slate-600 dark:text-slate-300">{formatDate(d, { year: undefined })}</span>,
       },
       { key: "tier", title: "سطح", dataIndex: "tier", render: (t: CustomerTier) => <TierTag tier={t} /> },
     ],
-    [],
+    [roomy],
   );
 
   const select = (id: string) => dispatch(customersActions.select({ id, openDrawer: !isDesktop }));
@@ -83,7 +85,7 @@ export function CustomersView() {
   return (
     <>
       <PageHeader title="مشتریان" description={`${formatNumber(customers.length)} مشتری با سابقه خرید`} />
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <Panel className="overflow-hidden">
           <div className="flex flex-col gap-3 p-5 md:flex-row md:items-center">
             <Input.Search
