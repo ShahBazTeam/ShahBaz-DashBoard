@@ -6,6 +6,8 @@
 
 **طراحی و توسعه: تیم شهباز — [shahbazteam.ir](https://shahbazteam.ir)**
 
+**پیش‌نمایش زنده:** [shahbazteam.github.io/ShahBaz-DashBoard](https://shahbazteam.github.io/ShahBaz-DashBoard/)
+
 ## امکانات
 
 - **صفحه ورود (`/`)**: Server Component با SSR و سئو (متادیتا، OpenGraph و JSON-LD). صحنه سه‌بعدی تعاملی با React Three Fiber دارد: کیسه خرید زعفرانی، کاشی‌های شمسه فیروزه‌ای و سکه‌های طلایی، با پارالاکس ماوس و حرکت وابسته به اسکرول (Framer Motion). همه هندسه‌ها کدنویسی شده‌اند و هیچ مدل یا HDRI بیرونی دانلود نمی‌شود.
@@ -44,7 +46,7 @@
 app/                      مسیرها، layoutها و API
   page.tsx                صفحه ورود (Server Component)
   dashboard/              پنل: layout (AppShell)، loading، template، صفحه‌ها
-  api/                    route handlerهای REST نمونه
+  api/                    route handlerهای REST نمونه (route.api.ts؛ فقط در بیلد سرور)
   sitemap.ts · robots.ts
 features/                 ماژول‌های دامنه
   dashboard/  orders/  products/  customers/  settings/  landing/
@@ -55,9 +57,12 @@ components/
 lib/
   store/                  Redux store، RTK Query api، sliceهای سراسری
   server/                 ابزارهای route handler
+  mock-api/               handlerهای مشترک API (سرور و نسخه ایستای مرورگر)
   three/                  هندسه شمسه (شمسه هشت‌پر)
   antd-theme.ts · zod-antd.ts · validations.ts · mock-data.ts · utils.ts
 styles/_tokens.scss       mixinها و breakpointهای SCSS
+scripts/                  build-pages.mjs و preview-pages.mjs برای GitHub Pages
+.github/workflows/        pages.yml (انتشار پیش‌نمایش)
 DESIGN.md                 پالت، تایپوگرافی، چیدمان و اصول طراحی
 ```
 
@@ -68,6 +73,8 @@ npm install
 npm run dev          # http://localhost:3000
 npm run build        # بیلد production (بدون خطای TypeScript و ESLint)
 npm run start
+npm run build:pages  # خروجی ایستا برای GitHub Pages در out/
+npm run preview:pages
 npm run lint
 npm run typecheck
 ```
@@ -80,9 +87,16 @@ npm run typecheck
 |---|---|---|
 | ![صفحه ورود](screenshots/landing.png) | ![نمای کلی](screenshots/dashboard-light.png) | ![سفارش‌ها](screenshots/orders-drawer-dark.png) |
 
-## استقرار روی Vercel
+## پیش‌نمایش روی GitHub Pages
 
-مخزن را روی GitHub بگذارید و در Vercel آن را Import کنید؛ تنظیمات پیش‌فرض Next.js کافی است. برای آدرس‌های canonical و sitemap، متغیر `NEXT_PUBLIC_SITE_URL` را برابر دامنه نهایی بگذارید. با CLI: `npx vercel --prod`.
+نسخه ایستا (بدون سرور) در [shahbazteam.github.io/ShahBaz-DashBoard](https://shahbazteam.github.io/ShahBaz-DashBoard/) منتشر می‌شود.
+
+- `npm run build:pages` خروجی ایستا را با `output: "export"` و مسیر پایه `/ShahBaz-DashBoard` در پوشه `out/` می‌سازد (به‌همراه `.nojekyll`). `npm run preview:pages` همان خروجی را روی `http://localhost:4173/ShahBaz-DashBoard/` نشان می‌دهد.
+- در این حالت سروری نیست، پس route handlerها (فایل‌های `route.api.ts`) از بیلد کنار می‌روند و RTK Query همان handlerهای `lib/mock-api/handlers.ts` را داخل مرورگر اجرا می‌کند (`lib/store/mock-base-query.ts`). صفحه همه سفارش‌ها (`/dashboard/orders/[id]`) از پیش ساخته می‌شود.
+- بیلد معمولی (`npm run build`) مثل قبل SSR است و API واقعی `app/api/*` را دارد.
+- فایل `.github/workflows/pages.yml` با هر push روی `main` خروجی را می‌سازد و با `actions/deploy-pages` منتشر می‌کند.
+
+**فعال‌سازی یک‌باره:** در مخزن به Settings ← Pages بروید و Source را روی **GitHub Actions** بگذارید. اگر از شاخه `gh-pages` منتشر می‌کنید، Source را روی **Deploy from a branch** و شاخه `gh-pages` / پوشه `/ (root)` بگذارید.
 
 ## نکته‌ها
 
@@ -108,16 +122,22 @@ A Persian, right-to-left admin panel for a fictional Iranian online shop. It has
 - **SSR and SEO:** the landing page and `/dashboard/orders/[id]` are Server Components. The app has `generateMetadata`, OpenGraph, JSON-LD, `sitemap.ts` and `robots.ts`, and the admin routes are `noindex`.
 - **Performance (Lighthouse-minded):** three.js and recharts are split out with `next/dynamic({ ssr: false })`. The canvas caps DPR at 1.75 and pauses when off-screen, and all geometry is procedural. Search is debounced, with `useDeferredValue` and memoised cards and columns. Paging is server-side. `optimizePackageImports` is set for antd and lucide, fonts are self-hosted, and the public landing HTML is static.
 - **Multi-module:** `features/{dashboard,orders,products,customers,settings,landing}`.
-- **Git Flow:** `main` and `develop`, `feature/*` branches merged with `--no-ff`, `release/1.0.0`, tag `v1.0.0`, Conventional Commits.
+- **Git Flow:** `main` and `develop`, `feature/*` branches merged with `--no-ff`, `release/1.0.0`, tags `v1.0.0` and `v1.1.0`, Conventional Commits.
 
 ## Run
 
 ```bash
 npm install && npm run dev
-npm run build && npm run start
+npm run build && npm run start      # server build with the real app/api routes
+npm run build:pages                 # static export for GitHub Pages in ./out
+npm run preview:pages               # http://localhost:4173/ShahBaz-DashBoard/
 ```
 
-Deploy by importing the repo into Vercel. Set `NEXT_PUBLIC_SITE_URL` for canonical URLs and the sitemap.
+## GitHub Pages preview
+
+`npm run build:pages` sets `NEXT_PUBLIC_DEPLOY_TARGET=pages`, which switches `next.config.ts` to `output: "export"` with `basePath: "/ShahBaz-DashBoard"`, trailing slashes and unoptimized images. Route handlers are named `route.api.ts`, an extension only the server build reads, so the export leaves them out. RTK Query then uses `lib/store/mock-base-query.ts`, which runs the same handlers from `lib/mock-api/handlers.ts` in the browser with the same latency. Every order detail page is pre-rendered. `.github/workflows/pages.yml` builds the export on every push to `main` and deploys it with `actions/deploy-pages`.
+
+**Enable it once:** Settings → Pages → Source: **GitHub Actions**. If you publish from the `gh-pages` branch instead, choose **Deploy from a branch**, then `gh-pages` and `/ (root)`.
 
 ---
 
