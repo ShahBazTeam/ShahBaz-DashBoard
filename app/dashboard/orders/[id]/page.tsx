@@ -11,14 +11,17 @@ import { formatDateTime, formatToman } from "@/lib/utils";
 
 /**
  * Server Component, rendered on the server (SSG for recent orders, on-demand SSR for the rest).
+ * The static GitHub Pages build has no server, so it pre-renders every order instead.
  * Reads the same data source as GET /api/orders/:id directly, avoiding a network hop.
  */
 type Params = { params: Promise<{ id: string }> };
 
-export const dynamicParams = true;
+// dynamicParams is left at its default (true): the server build renders unlisted orders on demand.
+// It is not written out because `output: "export"` rejects an explicit `dynamicParams = true`.
 
 export function generateStaticParams() {
-  return orders.slice(0, 20).map((o) => ({ id: o.id }));
+  const list = process.env.NEXT_PUBLIC_DEPLOY_TARGET === "pages" ? orders : orders.slice(0, 20);
+  return list.map((o) => ({ id: o.id }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

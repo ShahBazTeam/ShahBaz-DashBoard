@@ -1,15 +1,19 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { ProductPayload } from "@/lib/validations";
+import { mockBaseQuery } from "./mock-base-query";
 import type { Customer, CustomerDetailResponse, DashboardStats, OrdersQuery, OrdersResponse, Product } from "@/types";
 
+/** The static GitHub Pages build has no server, so requests are answered in the browser by the same handlers. */
+const isStaticExport = process.env.NEXT_PUBLIC_DEPLOY_TARGET === "pages";
+
 /**
- * RTK Query client for the REST-style mock API in `app/api/*`.
+ * RTK Query client for the REST-style mock API in `app/api/*` (or its in-browser twin in the static build).
  * Product mutations update the cached list from the server response (no refetch needed),
  * because the demo API is stateless.
  */
 export const api = createApi({
   reducerPath: "api",
-  baseQuery: fetchBaseQuery({ baseUrl: "/api" }),
+  baseQuery: isStaticExport ? mockBaseQuery : fetchBaseQuery({ baseUrl: "/api" }),
   tagTypes: ["Stats", "Orders", "Products", "Customers"],
   endpoints: (build) => ({
     getStats: build.query<DashboardStats, void>({
