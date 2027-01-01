@@ -12,6 +12,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Panel } from "@/components/ui/panel";
 import { OrderStatusTag } from "@/components/ui/status-tags";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { ORDER_STATUS_LABELS, ORDER_STATUS_ORDER } from "@/lib/constants";
 import { useGetOrdersQuery } from "@/lib/store/api";
 import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
@@ -90,15 +91,42 @@ function OrdersScreen({ urlQuery }: { urlQuery: string | null }) {
 
   const sortOrder = (key: OrderSortKey) => (sort.key === key ? (sort.dir === "asc" ? "ascend" : "descend") : null);
 
+  // Phones get one stacked column (sortable by date) instead of a side-scrolling six-column table.
+  const phone = useMediaQuery("(max-width: 639px)", false);
+
   const columns = useMemo<TableProps<Order>["columns"]>(
-    () => [
+    () => phone ? [
+      {
+        key: "date",
+        title: "سفارش",
+        sorter: true,
+        sortOrder: sortOrder("date"),
+        render: (_: unknown, o) => (
+          <div className="flex items-start gap-3 leading-6 whitespace-normal">
+            <Avatar name={o.customerName} className="mt-0.5 size-9 shrink-0" />
+            <div className="min-w-0 flex-1">
+              <p className="flex items-baseline justify-between gap-2">
+                <span className="truncate font-semibold">{o.customerName}</span>
+                <span className="tabular shrink-0 font-bold">{formatToman(o.total)}</span>
+              </p>
+              <p className="text-caption text-slate-500 dark:text-slate-400">
+                <span dir="ltr">{o.id}</span>، {o.city}، {formatDateTime(o.date)}
+              </p>
+              <div className="mt-1.5">
+                <OrderStatusTag status={o.status} />
+              </div>
+            </div>
+          </div>
+        ),
+      },
+    ] : [
       {
         key: "id",
         title: "شماره",
         dataIndex: "id",
         width: 110,
         render: (id: string) => (
-          <span dir="ltr" className="tabular text-[13px] text-slate-500 dark:text-slate-400">
+          <span dir="ltr" className="tabular text-meta text-slate-500 dark:text-slate-400">
             {id}
           </span>
         ),
@@ -143,7 +171,7 @@ function OrdersScreen({ urlQuery }: { urlQuery: string | null }) {
       { key: "status", title: "وضعیت", dataIndex: "status", render: (s: OrderStatus) => <OrderStatusTag status={s} /> },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- sortOrder derives from sort
-    [sort],
+    [sort, phone],
   );
 
   const counts = data?.counts;
@@ -208,14 +236,15 @@ function OrdersScreen({ urlQuery }: { urlQuery: string | null }) {
           dataSource={data?.items}
           loading={isLoading || isFetching}
           onChange={onTableChange}
-          scroll={{ x: 760 }}
+          scroll={phone ? undefined : { x: 760 }}
           showSorterTooltip={false}
           pagination={{
+            simple: phone,
             current: data?.page ?? page,
             pageSize: PAGE_SIZE,
             total: data?.total ?? 0,
             showSizeChanger: false,
-            showTotal: (total, range) => `نمایش ${formatNumber(range[0])} تا ${formatNumber(range[1])} از ${formatNumber(total)} سفارش`,
+            showTotal: phone ? undefined : (total, range) => `نمایش ${formatNumber(range[0])} تا ${formatNumber(range[1])} از ${formatNumber(total)} سفارش`,
             className: "px-5!",
           }}
           onRow={(record) => ({
