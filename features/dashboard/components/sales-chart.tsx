@@ -2,7 +2,7 @@
 
 import { Segmented } from "antd";
 import { useState } from "react";
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipContentProps } from "recharts";
+import { Area, AreaChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipContentProps } from "recharts";
 import { useTheme } from "@/components/providers/theme-provider";
 import { Panel, PanelHeader } from "@/components/ui/panel";
 import { formatDate, formatNumber, formatShortDate, formatToman } from "@/lib/utils";
@@ -14,7 +14,7 @@ function ChartTooltip({ active, payload, metric }: TooltipContentProps & { metri
   const point = payload?.[0]?.payload as DailySales | undefined;
   if (!active || !point) return null;
   return (
-    <div dir="rtl" className="rounded-[var(--radius-well)] border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-lg dark:border-slate-700 dark:bg-slate-900">
+    <div dir="rtl" className="rounded-[var(--radius-well)] border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-[var(--shadow-float)] dark:border-slate-700 dark:bg-slate-900">
       <p className="text-xs text-slate-500 dark:text-slate-400">{formatDate(point.date, { weekday: "long" })}</p>
       <p className="tabular font-bold">{metric === "revenue" ? formatToman(point.revenue) : `${formatNumber(point.orders)} سفارش`}</p>
     </div>
@@ -27,14 +27,23 @@ export default function SalesChart({ data }: { data: DailySales[] }) {
   const { resolvedTheme } = useTheme();
   const dark = resolvedTheme === "dark";
   const line = dark ? "#9eabdb" : "#233a8c";
-  const axis = dark ? "#98a1bd" : "#6a7597";
+  const axis = dark ? "#a9b1ca" : "#5a6587";
   const total = data.reduce((s, d) => s + (metric === "revenue" ? d.revenue : d.orders), 0);
+  const average = total / Math.max(data.length, 1);
 
   return (
     <Panel className="flex h-full flex-col">
       <PanelHeader
         title="روند فروش ۳۰ روز اخیر"
-        description={metric === "revenue" ? `جمع ${formatToman(total)}؛ محور عمودی به میلیون تومان` : `جمع ${formatNumber(total)} سفارش`}
+        description={
+          <>
+            {metric === "revenue" ? `جمع ${formatToman(total)}؛ محور عمودی به میلیون تومان` : `جمع ${formatNumber(total)} سفارش`}
+            <span className="mt-0.5 flex items-center gap-2">
+              <span className="inline-block w-4 border-t border-dashed border-saffron-700 dark:border-saffron-400" aria-hidden />
+              میانگین روزانه: {metric === "revenue" ? formatToman(Math.round(average)) : `${formatNumber(Math.round(average))} سفارش`}
+            </span>
+          </>
+        }
         action={
           <Segmented<Metric>
             aria-label="شاخص نمودار"
@@ -66,8 +75,14 @@ export default function SalesChart({ data }: { data: DailySales[] }) {
               tickLine={false}
               axisLine={false}
             />
+            <ReferenceLine
+              y={average}
+              stroke={dark ? "#e9a23b" : "#a27334"}
+              strokeDasharray="4 4"
+              strokeWidth={1}
+            />
             <Tooltip cursor={{ stroke: line, strokeWidth: 1, strokeDasharray: "3 4" }} content={(props) => <ChartTooltip {...props} metric={metric} />} />
-            <Area type="monotone" dataKey={metric} stroke={line} strokeWidth={2.25} fill="url(#salesFill)" activeDot={{ r: 5, strokeWidth: 2, stroke: dark ? "#141e3d" : "#fff", fill: "#e9a23b" }} animationDuration={700} />
+            <Area type="monotoneX" dataKey={metric} stroke={line} strokeWidth={2.25} fill="url(#salesFill)" activeDot={{ r: 5, strokeWidth: 2, stroke: dark ? "#141e3d" : "#fff", fill: "#e9a23b" }} animationDuration={700} />
           </AreaChart>
         </ResponsiveContainer>
       </div>
